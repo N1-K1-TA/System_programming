@@ -1,10 +1,17 @@
+format ELF
+public _start
 
-format ELF executable 3
-entry start
+include 'common.inc'
 
-segment readable executable
+char_buf rb 1
+out_buf rb 32
 
-start:
+yes_msg db 'Да', 10
+yes_len = $ - yes_msg
+
+no_msg db 'Нет', 10
+no_len = $ - no_msg
+_start:
     call read_int
 
     mov ebp, eax
@@ -50,16 +57,3 @@ no:
     int 80h
 
     jmp exit_program
-
-include 'common.inc'
-
-segment readable writeable
-
-char_buf rb 1
-out_buf rb 32
-
-yes_msg db 'Да', 10
-yes_len = $ - yes_msg
-
-no_msg db 'Нет', 10
-no_len = $ - no_msg

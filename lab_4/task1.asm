@@ -1,10 +1,13 @@
+format ELF
+public _start
 
-format ELF executable 3
-entry start
+include 'common.inc'
 
-segment readable executable
+char_buf rb 1
+out_buf rb 32
 
-start:
+
+_start:
     call read_int
 
     mov ebx, 481
@@ -13,10 +16,3 @@ start:
 
     call print_int
     jmp exit_program
-
-include 'common.inc'
-
-segment readable writeable
-
-char_buf rb 1
-out_buf rb 32
