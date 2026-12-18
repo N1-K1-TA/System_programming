@@ -1,16 +1,28 @@
-format ELF executable 3
-entry start
+format ELF
+public _start
 
-segment readable executable
+file_in     dd 0
+file_out    dd 0
+fd_in       dd 0
+fd_out      dd 0
+buf_len     dd 0
+letters_cnt dd 0
+digits_cnt  dd 0
+msg_letters db "number of letters:"
+msg_digits  db "number of digits:"
+newline     db 0x0A
+str_len     dd 0
+num_str     rb 20
+buffer      rb 10000
 
-start:
-    pop eax             ; argc
+_start:
+    pop eax
     cmp eax, 3
     jl exit_err
 
     pop eax
-    pop ebx             ; argv[1] - input file
-    pop ecx             ; argv[2] - output file
+    pop ebx
+    pop ecx
 
     mov [file_in], ebx
     mov [file_out], ecx
@@ -168,18 +180,3 @@ itoa_loop:
     pop ebx
     pop eax
     ret
-
-segment readable writeable
-    file_in     dd 0
-    file_out    dd 0
-    fd_in       dd 0
-    fd_out      dd 0
-    buf_len     dd 0
-    letters_cnt dd 0
-    digits_cnt  dd 0
-    msg_letters db "number of letters:"
-    msg_digits  db "number of digits:"
-    newline     db 0x0A
-    str_len     dd 0
-    num_str     rb 20
-    buffer      rb 10000

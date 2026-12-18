@@ -1,9 +1,14 @@
-format ELF executable 3
-entry start
+format ELF
+public _start
 
-segment readable executable
+file_out   dd 0
+fd_out     dd 0
+n_val      dd 0
+str_len    dd 0
+newline    db 0x0A
+num_str    rb 20
 
-start:
+_start:
     pop eax
     cmp eax, 3
     jl exit_err
@@ -131,11 +136,3 @@ itoa_loop:
     pop ebx
     pop eax
     ret
-
-segment readable writeable
-    file_out   dd 0
-    fd_out     dd 0
-    n_val      dd 0
-    str_len    dd 0
-    newline    db 0x0A
-    num_str    rb 20
