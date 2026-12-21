@@ -10,7 +10,7 @@ extrn start_color
 extrn init_pair
 extrn getmaxx
 extrn getmaxy
-extrn mvaddch
+;extrn mvaddch
 extrn refresh
 extrn timeout
 extrn getch
