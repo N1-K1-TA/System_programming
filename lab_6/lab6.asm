@@ -16,7 +16,6 @@ extrn timeout
 extrn getch
 extrn erase
 
-section '.data' writable
     screen dq 0
     width dd 0
     height dd 0
@@ -26,7 +25,6 @@ section '.data' writable
     pair_no dd 1
     delay dd 40
 
-section '.text' executable
 main:
     push rbp
     mov rbp, rsp
@@ -42,7 +40,6 @@ main:
     test eax, eax
     js color_error
 
-    ; Black text on red and blue backgrounds
     mov edi, 1
     xor esi, esi
     mov edx, 1
@@ -71,7 +68,7 @@ draw:
     mov edi, [y]
     mov esi, [x]
     mov edx, [pair_no]
-    shl edx, 8          ; COLOR_PAIR(n)
+    shl edx, 8
     or edx, ' '
     call mvaddch
     call refresh
@@ -81,7 +78,7 @@ draw:
     call getch
     cmp eax, 'u'
     je finish
-    cmp eax, 410        ; KEY_RESIZE
+    cmp eax, 410
     je resize
     cmp eax, 'd'
     jne advance
@@ -94,7 +91,6 @@ draw:
 advance:
     mov eax, [y]
     add eax, [step_y]
-    ; Negative values are also outside the unsigned range
     cmp eax, [height]
     jae next_column
     mov [y], eax
