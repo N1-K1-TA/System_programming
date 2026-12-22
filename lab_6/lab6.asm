@@ -10,12 +10,14 @@ extrn start_color
 extrn init_pair
 extrn getmaxx
 extrn getmaxy
-;extrn mvaddch
+extrn move
+extrn addch
 extrn refresh
 extrn timeout
 extrn getch
 extrn erase
 
+section '.data' writable
     screen dq 0
     width dd 0
     height dd 0
@@ -25,6 +27,7 @@ extrn erase
     pair_no dd 1
     delay dd 40
 
+section '.text' executable
 main:
     push rbp
     mov rbp, rsp
@@ -121,4 +124,15 @@ finish:
     call endwin
     xor eax, eax
     pop rbp
+    ret
+
+; EDI = y, ESI = x, EDX = character with color
+mvaddch:
+    push rdx
+    call move
+    pop rdi
+    test eax, eax
+    js .done
+    jmp addch
+.done:
     ret
