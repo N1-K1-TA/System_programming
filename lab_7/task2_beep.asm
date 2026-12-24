@@ -14,11 +14,11 @@ left_msg db 'k-1: 440 Hz', 10
 left_len = $ - left_msg
 right_msg db 'k+1: 880 Hz', 10
 right_len = $ - right_msg
-events_root db 'Lab_7/.beep-events', 0
+events_root db 'lab_7/.beep-events', 0
 events_local db '.beep-events', 0
 left_event db 'L'
 right_event db 'R'
-warning db 'PC speaker unavailable. On Mac run: python3 Lab_7/play_beeps.py', 10
+warning db 'PC speaker unavailable. For WSLg run from repo root: python3 lab_7/play_beeps.py', 10
 warning_len = $ - warning
 error_msg db 'Usage: task2 input k m symbol (k inside file, symbol one byte or space)', 10
 error_len = $ - error_msg

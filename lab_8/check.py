@@ -1,24 +1,19 @@
 
 import itertools
 import math
-import platform
 import re
 import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PREFIX = [] if platform.system() == 'Linux' else ['docker', '--context', 'colima-fasm-x86', 'exec', '-i', '-w', '/system_programming/Lab_8', 'system-programming-fasm']
-
-def command(*args):
-    return PREFIX + list(args)
 
 def run(*args, expected=0):
-    p = subprocess.run(command(*args), cwd=HERE, text=True, capture_output=True, timeout=120)
+    p = subprocess.run(list(args), cwd=HERE, text=True, capture_output=True, timeout=120)
     assert p.returncode == expected, (args, p.returncode, p.stdout, p.stderr)
     return p.stdout
 
 def start(*args):
-    return subprocess.Popen(command(*args), cwd=HERE, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return subprocess.Popen(list(args), cwd=HERE, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
 LINES = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
 

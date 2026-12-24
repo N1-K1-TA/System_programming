@@ -4,13 +4,13 @@ public _start
 LINE_SIZE = 4096
 
 
-path2 db 'Lab_5/task2', 0
-path5 db 'Lab_5/task5', 0
-path6 db 'Lab_6/task', 0
-parent_path2 db '../Lab_5/task2', 0
-parent_path5 db '../Lab_5/task5', 0
-parent_path6 db '../Lab_6/task', 0
-beep_path db 'Lab_7/task2_beep.out', 0
+path2 db 'lab_7/file2.out', 0
+path5 db 'lab_7/file5.out', 0
+path6 db 'lab_7/lab6.out', 0
+parent_path2 db './file2.out', 0
+parent_path5 db './file5.out', 0
+parent_path6 db './lab6.out', 0
+beep_path db 'lab_7/task2_beep.out', 0
 batch_path db '/bin/bash', 0
 batch_option db '-c', 0
 batch_command db 'set -o pipefail; [ -x "$1" ] || set -- ./task2_beep.out "${@:2}"; '
@@ -35,7 +35,7 @@ missing_task db 'Set task2 parameters before start', 10
 missing_task_len = $ - missing_task
 running db 'Already running', 10
 running_len = $ - running
-events_root db 'Lab_7/.beep-events', 0
+events_root db 'lab_7/.beep-events', 0
 events_local db '.beep-events', 0
 stop_event db 'C'
 started db 0

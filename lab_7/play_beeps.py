@@ -1,5 +1,6 @@
 from collections import deque
 import math
+import shutil
 from pathlib import Path
 import struct
 import subprocess
@@ -23,6 +24,8 @@ def make_tone(path, frequency):
 
 
 def main():
+    if not shutil.which('paplay'):
+        raise SystemExit('Install pulseaudio-utils in Ubuntu first.')
     events = Path(__file__).resolve().with_name(".beep-events")
     with tempfile.TemporaryDirectory() as folder:
         tones = {b"L": Path(folder) / "440.wav", b"R": Path(folder) / "880.wav"}
@@ -34,7 +37,7 @@ def main():
             raise SystemExit("Audio relay already running or .beep-events left after an abrupt stop.")
         try:
             with stream:
-                print("Mac audio ready. Ctrl+C to stop.", flush=True)
+                print("WSLg audio ready. Ctrl+C to stop.", flush=True)
                 pending = deque()
                 player = None
                 try:
@@ -51,13 +54,13 @@ def main():
                         pending.extend(incoming)
                         if player is not None and player.poll() is not None:
                             if player.returncode:
-                                print("Mac audio playback failed.", flush=True)
+                                print("WSLg audio playback failed.", flush=True)
                             player = None
                         if player is None and pending:
                             event = bytes([pending.popleft()])
                             if event in tones:
                                 path = tones[event]
-                                player = subprocess.Popen(["/usr/bin/afplay", str(path)])
+                                player = subprocess.Popen(["/usr/bin/paplay", str(path)])
                                 print(f"Playing {path.stem} Hz", flush=True)
                         time.sleep(0.02)
                 finally:
