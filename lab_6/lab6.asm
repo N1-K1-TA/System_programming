@@ -17,7 +17,7 @@ extrn timeout
 extrn getch
 extrn erase
 
-section '.data' writable
+
     screen dq 0
     width dd 0
     height dd 0
@@ -27,7 +27,7 @@ section '.data' writable
     pair_no dd 1
     delay dd 40
 
-section '.text' executable
+
 main:
     push rbp
     mov rbp, rsp
