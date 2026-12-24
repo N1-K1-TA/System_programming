@@ -3,6 +3,7 @@ public _start
 
 LINE_SIZE = 4096
 
+
 path2 db 'Lab_5/task2', 0
 path5 db 'Lab_5/task5', 0
 path6 db 'Lab_6/task', 0
